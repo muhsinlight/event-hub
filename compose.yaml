@@ -4,7 +4,7 @@ services:
     image: 'postgres:latest'
     environment:
       - 'POSTGRES_DB=${POSTGRES_DB:-mydatabase}'
-      - 'POSTGRES_PASSWORD=${POSTGRES_PASSWORD}'
+      - 'POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-${DB_PASSWORD:?Set DB_PASSWORD in .env for local development}}'
       - 'POSTGRES_USER=${POSTGRES_USER:-postgres}'
     ports:
       - '5432:5432'

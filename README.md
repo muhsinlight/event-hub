@@ -38,7 +38,7 @@ Payment is **simulated** (no real bank). Checkout needs a code from `checkout_co
    cp .env.example .env
    ```
 
-   Required at minimum: `DB_PASSWORD`, `JWT_SECRET` (long random string), `RESEND_API_KEY`, `RESEND_FROM`.
+   Set `DB_PASSWORD`, `JWT_SECRET` (a long random string), `RESEND_API_KEY` and `RESEND_FROM`. For local development, leave `POSTGRES_PASSWORD` empty so Compose uses `DB_PASSWORD` for the database as well. If you set both, they must match. Changing these settings does not change the password of an existing database.
 
 2. Start Postgres:
 
